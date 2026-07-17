@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  /* Runway — departures-board palette */
+  --board: #0b0e14;        /* near-black board background */
+  --board-raised: #11151d; /* panel surface, one step up */
+  --flap-line: #1d2330;    /* split-flap divider lines */
+  --paper: #edeff3;        /* primary text, off-white */
+  --slate: #7c8494;        /* secondary text */
+  --amber: #f2a93b;        /* signature accent: split-flap amber */
+  --amber-dim: #8a611f;
+  --signal: #3ecf8e;       /* open / active */
+  --urgent: #e2574c;       /* closing soon */
+  --hairline: #232a38;
+}
+
+@theme inline {
+  --color-board: var(--board);
+  --color-board-raised: var(--board-raised);
+  --color-flap-line: var(--flap-line);
+  --color-paper: var(--paper);
+  --color-slate: var(--slate);
+  --color-amber: var(--amber);
+  --color-amber-dim: var(--amber-dim);
+  --color-signal: var(--signal);
+  --color-urgent: var(--urgent);
+  --color-hairline: var(--hairline);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--board);
+  color: var(--paper);
+  font-family: var(--font-plex-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Split-flap flip animation used on job rows */
+@keyframes flap-in {
+  0% {
+    opacity: 0;
+    transform: perspective(400px) rotateX(-90deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(400px) rotateX(0deg);
+  }
+}
+
+.flap-row {
+  animation: flap-in 0.5s ease-out both;
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flap-row {
+    animation: none;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--board);
+}
