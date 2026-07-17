@@ -2,8 +2,9 @@
 
 Runway lists every open role the way an airport lists flights: role, company, location, and when the gate (application window) closes. Built as a technical assessment project.
 
-**Live demo:** _add your Vercel URL here after deploying_
-**Repository:** _add your GitHub URL here_
+**Live demo:** (https://runway-job-board-with-auth-tejeshemandis-projects.vercel.app
+)
+**Repository:** https://github.com/Tejeshemandi/runway-job-board-with-auth
 
 ![Node](https://img.shields.io/badge/Node-20-informational)
 ![Next.js](https://img.shields.io/badge/Next.js-16-black)
@@ -90,7 +91,7 @@ See [`docs/FEATURES.md`](./docs/FEATURES.md) for a full feature-by-feature write
 
 ## Deployment (CI/CD → Vercel)
 
-This repo ships with a GitHub Actions pipeline (`.github/workflows/ci-cd.yml`) that:
+This repo ships with a GitHub Actions pipeline (`.github/workflows/ci.yml`) that:
 
 1. **On every push/PR** — installs dependencies, runs ESLint, and runs a production build (`build-and-lint` job). This is the CI gate.
 2. **On push to `main`, after CI passes** — deploys to Vercel using the Vercel CLI (`deploy` job). This is the CD step.
